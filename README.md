@@ -1,29 +1,30 @@
-# VDVOX MOTION STUDIO Android
+# VDVOX MOTION STUDIO iOS
 
-Aplicação Android para criar Reels desportivos a partir de fotografias e vídeos do dispositivo, com a identidade **VDVOX MOTION STUDIO**.
+Aplicação iOS/iPadOS da família VDVOX MOTION STUDIO para criar Reels desportivos a partir de fotografias e vídeos locais.
 
-## Acesso e continuidade
+Este projecto é separado do Android e do Windows:
 
-Este projecto Android é autónomo e deve permanecer separado de:
+- Android: `vdvox-motion-studio-android`
+- Windows: `C:\VDVOX-MOTION-STUDIO`
+- iOS/iPadOS: `vdvox-motion-studio-ios`
 
-- `C:\VDVOX-MOTION-STUDIO` — projecto Windows;
-- `tafixe-video-generator` — projecto histórico/técnico não relacionado.
+## Estado actual
 
-Qualquer pessoa ou IA pode continuar o desenvolvimento a partir deste repositório, sem depender da conta Manus que iniciou o projecto. Leia primeiro `CONTINUIDADE.md` e `architecture.md`.
+A base Expo/React Native foi preparada para iPhone e iPad a partir da implementação editorial existente. Inclui a interface de editor, importação de media, formatos, duração, templates, introdução, transições, edição básica, reordenação e selecção persistente de trilha.
 
-## Tecnologia
+Ainda falta validar em dispositivo Apple:
 
-- Expo SDK 58
-- Expo Router
-- React Native
-- TypeScript
-- NativeWind
-- Metro
-- API Express/tRPC do starter Manus
+- reprodução sincronizada de trilha;
+- mistura de trilha e áudio original;
+- compositor/exportador MP4;
+- exportação real e partilha;
+- assinatura Apple e distribuição TestFlight.
 
-## Instalação local
+Nenhuma `.ipa` foi gerada neste ambiente.
 
-Requisitos: Node.js, pnpm e uma conta Expo apenas quando for necessário usar os serviços de build.
+## Instalação e verificações
+
+Requisitos: Node.js, pnpm, Xcode/macOS ou um serviço Expo/EAS autorizado para o build iOS.
 
 ```bash
 pnpm install
@@ -32,57 +33,12 @@ npx expo-doctor
 npx expo config --type public
 ```
 
-Para abrir o preview web:
+## Build iOS
 
-```bash
-pnpm dev:metro
-```
+O build iOS requer uma conta Apple Developer e credenciais de assinatura. O proprietário deve iniciar o build no ambiente autorizado, escolher iOS e configurar a distribuição pretendida, normalmente TestFlight ou desenvolvimento.
 
-A API de desenvolvimento usa:
+Não guardar certificados, passwords, tokens ou ficheiros `.env` no GitHub.
 
-```bash
-pnpm dev:server
-```
+## Continuidade
 
-## Estado actual
-
-- Importação nativa de fotografias e vídeos: implementada.
-- Selecção múltipla de media: implementada.
-- Formatos 9:16, 16:9 e 1:1: implementados.
-- Durações de 20, 25 e 30 segundos: implementadas.
-- Templates visuais iniciais: implementados.
-- Branding VDVOX MOTION STUDIO: implementado.
-- Dependências Expo/RN alinhadas: concluído.
-- `pnpm check`: passou.
-- `expo-doctor`: 20/20 verificações passaram.
-- APK Android: ainda não gerado.
-- Build final: deve ser iniciado manualmente pelo proprietário no Dashboard.
-- Leitor de trilhas e exportação MP4 com mistura de áudio: ainda por implementar e validar com media real.
-- Não foram criadas músicas novas.
-
-## APK Android
-
-Não executar builds nativos neste repositório automaticamente. O proprietário deve iniciar manualmente no Dashboard:
-
-**Android → APK → Personal Use → Build**
-
-Depois do build, o APK pode ser descarregado e instalado no telemóvel Android.
-
-## Segurança
-
-Nunca adicionar ao repositório:
-
-- passwords;
-- tokens;
-- chaves privadas;
-- ficheiros `.env`;
-- credenciais Expo/Manus;
-- `node_modules`;
-- APKs, vídeos ou caches pesados.
-
-## Documentação
-
-- `CONTINUIDADE.md` — regras para retomar o desenvolvimento.
-- `architecture.md` — arquitectura e design.
-- `requirements.md` — requisitos do produto.
-- `BUILD-ANDROID.md` — instruções simples para o APK.
+Leia primeiro `CONTINUIDADE.md`, `requirements.md` e `architecture.md`. O projecto pode ser continuado por outra conta ou IA através do repositório GitHub, sem depender da conta Manus original.

@@ -1,37 +1,34 @@
-# CONTINUIDADE — VDVOX MOTION STUDIO Android
+# CONTINUIDADE — VDVOX MOTION STUDIO iOS
 
-## Identidade do projecto
+## Identidade
 
-Este repositório contém exclusivamente a aplicação Android **VDVOX MOTION STUDIO**. O projecto Windows `C:\VDVOX-MOTION-STUDIO` e o projecto `tafixe-video-generator` são independentes e nunca devem ser misturados, substituídos ou alterados a partir deste repositório.
+Este repositório contém exclusivamente a versão iOS/iPadOS do VDVOX MOTION STUDIO. Não alterar a pasta Windows `C:\VDVOX-MOTION-STUDIO`, o repositório Android ou `tafixe-video-generator`.
 
 ## Como retomar
 
-Comece por ler `README.md`, `requirements.md`, `architecture.md` e `BUILD-ANDROID.md`. Confirme o estado do Git antes de editar e execute `pnpm install` se `node_modules` não existir.
-
-As verificações mínimas são:
-
 ```bash
+pnpm install
 pnpm check
 npx expo-doctor
 npx expo config --type public
 ```
 
-O build final não deve ser iniciado automaticamente por uma IA. O proprietário inicia-o no Dashboard escolhendo **Android → APK → Personal Use → Build**.
+Leia também `README.md`, `requirements.md` e `architecture.md`.
 
-## Estado no checkpoint de referência
+## Estado
 
-O projecto está preparado para continuar o desenvolvimento Android. A importação de fotografias e vídeos, a escolha de formato/duração/template e o branding VDVOX estão implementados. As dependências Expo/RN estão alinhadas e as verificações TypeScript e Expo passaram no último ciclo. A próxima prioridade é alcançar a paridade funcional principal com Windows, com adaptação nativa ao toque e sem copiar o código desktop.
+A base do editor foi separada do Android e recebeu uma identidade iOS independente (`com.vdvox.motionstudio.ios`). A interface e a lógica local estão preparadas para iPhone/iPad, mas as capacidades nativas de áudio, composição MP4 e exportação ainda precisam de validação real num dispositivo Apple.
 
-O APK ainda não foi gerado. A reprodução de trilhas e a exportação MP4 com incorporação da trilha seleccionada e controlo separado do áudio original ainda exigem implementação e validação com um vídeo e uma trilha reais.
+## Build e credenciais
 
-## Regras de segurança
+A geração de `.ipa` não é feita neste ambiente Linux. É necessária uma conta Apple Developer, assinatura Apple e um ambiente autorizado de build. Nunca guardar certificados, passwords, tokens, chaves ou `.env` no repositório.
 
-Não guardar passwords, tokens, chaves privadas, credenciais Expo/Manus ou ficheiros `.env`. Não criar músicas novas sem pedido explícito. Não publicar media pesada, `node_modules`, caches, APKs ou vídeos de teste no repositório.
+O primeiro build deve ser de teste, preferencialmente para TestFlight ou dispositivo de desenvolvimento. Não declarar a exportação final concluída sem instalar e testar a aplicação num iPhone/iPad real.
 
-## Regras de publicação
+## Regras de plataformas
 
-O repositório pode ser continuado por outra conta ou IA sem depender da conta Manus original. Qualquer pessoa que receba o URL Git pode clonar o projecto, instalar as dependências e continuar a partir do histórico Git. Alterações devem ser pequenas, intencionais e acompanhadas por uma descrição dos testes executados.
-
-## Próximos passos técnicos
-
-Primeiro, implementar o modelo editorial/timeline equivalente ao Windows. Depois, concluir o leitor de trilhas e a selecção persistente de ficheiros de áudio. Em seguida, implementar o compositor/exportador MP4 nativo que preserve o áudio original com volume independente e incorpore a trilha seleccionada. Depois acrescentar transições, efeitos, texto, logótipos, metadados e capacidades IA seguras. Finalmente, testar um vídeo exportado num dispositivo Android e só depois iniciar o APK de produção.
+- Android permanece no repositório Android.
+- Windows permanece na pasta Windows.
+- iOS/iPadOS permanece neste repositório.
+- Não copiar APKs, IPAs, vídeos ou caches pesados para o GitHub.
+- Não criar músicas novas; usar apenas trilhas importadas autorizadas.
