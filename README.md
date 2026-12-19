@@ -41,4 +41,4 @@ Não guardar certificados, passwords, tokens ou ficheiros `.env` no GitHub.
 
 ## Continuidade
 
-Leia primeiro `CONTINUIDADE.md`, `requirements.md` e `architecture.md`. O projecto pode ser continuado por outra conta ou IA através do repositório GitHub, sem depender da conta Manus original.
+Leia primeiro `PROSSEGUIMENTO.md`, depois `CONTINUIDADE.md`, `requirements.md` e `architecture.md`. O ficheiro `PROSSEGUIMENTO.md` é a referência operacional actualizada em cada lote para outra conta Manus, outra IA ou outro programador continuar sem depender desta conversa.
